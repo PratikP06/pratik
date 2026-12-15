@@ -14,14 +14,14 @@ iterations = 20
 for i in range(iterations):
     x = x - learning_rate * gradient(x)
 
-print("Local minimum x =", x)
-print("Minimum value =", f(x))
+print("Local minimum x =", np.round(x))
+print("Minimum value =", np.round(f(x) , 4))
 
 x_values = np.linspace(-6, 2, 100)
 y_values = f(x_values)
 
 plt.plot(x_values, y_values)
-plt.xlabel("x")
-plt.ylabel("y")
-plt.title("Gradient Descent")
+
+plt.scatter(x, f(x), color="red")
+
 plt.show()
