@@ -1,0 +1,76 @@
+
+# N-Queens Problem using Backtracking
+# First Queen is already placed
+
+n = int(input("Enter value of N: "))
+
+board = [[0] * n for i in range(n)]
+
+# Place first Queen
+col = int(input("Enter column for first Queen (1 to N): ")) - 1
+
+if col < 0 or col >= n:
+    print("Invalid column")
+
+else:
+    board[0][col] = 1
+
+    # Check whether Queen can be placed safely
+    def safe(row, col):
+
+        # Check same column
+        for i in range(row):
+            if board[i][col] == 1:
+                return False
+
+        # Check upper left diagonal
+        i, j = row - 1, col - 1
+        while i >= 0 and j >= 0:
+            if board[i][j] == 1:
+                return False
+            i -= 1
+            j -= 1
+
+        # Check upper right diagonal
+        i, j = row - 1, col + 1
+        while i >= 0 and j < n:
+            if board[i][j] == 1:
+                return False
+            i -= 1
+            j += 1
+
+        return True
+
+    # Place remaining Queens
+    def solve(row):
+
+        if row == n:
+            return True
+
+        for col in range(n):
+
+            if safe(row, col):
+
+                board[row][col] = 1
+
+                if solve(row + 1):
+                    return True
+
+                # Backtracking
+                board[row][col] = 0
+
+        return False
+
+    # Start from second row
+    if solve(1):
+
+        print("\nN-Queens Solution:")
+        for row in board:
+            print(row)
+
+    else:
+        print("No solution exists.")
+
+    # Complexity Analysis
+    print("\nTime Complexity: O(N!)")
+    print("Space Complexity: O(N^2)")
